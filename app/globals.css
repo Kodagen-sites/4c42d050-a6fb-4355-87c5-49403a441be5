@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Locked palette — Deep Navy & Cream */
+  --cream: #faf6ee;
+  --sand: #e8dfcf;
+  --navy: #1f3252;
+  --ink: #0e1c33;
+
+  /* Four-tone section alternation (rule 33.1) */
+  --bg-primary: #faf6ee;   /* cream */
+  --bg-secondary: #e8dfcf; /* sand */
+  --bg-tertiary: #1f3252;  /* navy */
+  --bg-accent: #0e1c33;    /* ink */
+
+  --surface: #ffffff;
+  --accent: #1f3252;
+  --contrast: #0e1c33;
+
+  /* Text */
+  --text-primary: #14223b;
+  --text-muted: #51607a;
+  --text-on-dark: #faf6ee;
+  --text-on-dark-muted: #b9c4da;
+
+  --border: rgba(20, 34, 59, 0.12);
+  --border-on-dark: rgba(250, 246, 238, 0.14);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+/* ── Section rhythm ────────────────────────────────────── */
+.section-pad {
+  padding-block: clamp(48px, 6vw, 96px);
+}
+
+.container-content {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+/* Section tone helpers — alternate ≥4 distinct tones */
+.tone-cream { background: var(--bg-primary); color: var(--text-primary); }
+.tone-sand { background: var(--bg-secondary); color: var(--text-primary); }
+.tone-navy { background: var(--bg-tertiary); color: var(--text-on-dark); }
+.tone-ink { background: var(--bg-accent); color: var(--text-on-dark); }
+.tone-navy h1, .tone-navy h2, .tone-navy h3, .tone-navy h4,
+.tone-ink h1, .tone-ink h2, .tone-ink h3, .tone-ink h4 { color: var(--text-on-dark); }
+.tone-navy .muted, .tone-ink .muted { color: var(--text-on-dark-muted); }
+
+.muted { color: var(--text-muted); }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Liquid-glass card surface (CV4) */
+.glass {
+  background: rgba(250, 246, 238, 0.06);
+  border: 1px solid rgba(250, 246, 238, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ── Cinematic chrome ──────────────────────────────────── */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  box-shadow: inset 0 0 220px rgba(14, 28, 51, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
